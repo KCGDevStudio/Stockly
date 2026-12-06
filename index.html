@@ -1,22 +1,6 @@
+ }
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Stockly - Money Talks</title>
-
-    <!-- Stockly Font -->
-    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
-
-    <style>
-        body {
-            background-color: #050505;
-            margin: 0;
-            padding: 20px;
-            font-family: Arial, sans-serif;
-        }
-
+        /* STOCKLY HEADER */
         .stockly-header {
             border: 2px solid #006400;
             background-color: #000000;
@@ -36,15 +20,107 @@
             margin: 0;
             font-size: 13px;
         }
+
+        /* POPULAR STOCKS */
+        .popular-stocks {
+            margin-top: 30px;
+            color: white;
+        }
+
+        .popular-stocks h2 {
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+
+        .stock-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .stock-card {
+            background: #193858;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid #315477;
+            transition: 0.2s;
+        }
+
+        .stock-card:hover {
+            transform: translateY(-4px);
+            border-color: #16a34a;
+        }
+
+        .stock-card img {
+            width: 65px;
+            height: 65px;
+            object-fit: contain;
+            margin-bottom: 10px;
+        }
+
+        .stock-card h3 {
+            margin: 5px;
+        }
+
+        .stock-card p {
+            color: #AFC5DC;
+            font-size: 13px;
+        }
+
+        @media (max-width: 450px) {
+            .stock-grid {
+                grid-template-columns: 1fr;
+            }
+        }
     </style>
 </head>
 
 <body>
 
+    <!-- STOCKLY HEADER -->
     <header class="stockly-header">
         <h1>Stockly</h1>
         <h2>money talks</h2>
     </header>
+
+    <!-- POPULAR STOCKS -->
+    <section class="popular-stocks">
+
+        <h2>Popular Stocks</h2>
+
+        <div class="stock-grid">
+
+            <!-- APPLE -->
+            <div class="stock-card">
+                <img src="https://cdn.simpleicons.org/apple/FFFFFF" alt="Apple logo">
+                <h3>Apple</h3>
+                <p>NASDAQ: AAPL</p>
+            </div>
+
+            <!-- SPACEX -->
+            <div class="stock-card">
+                <img src="https://cdn.simpleicons.org/spacex/FFFFFF" alt="SpaceX logo">
+                <h3>SpaceX</h3>
+                <p>Private Company</p>
+            </div>
+
+            <!-- TESLA -->
+            <div class="stock-card">
+                <img src="https://cdn.simpleicons.org/tesla/E82127" alt="Tesla logo">
+                <h3>Tesla</h3>
+                <p>NASDAQ: TSLA</p>
+            </div>
+
+            <!-- MICROSOFT -->
+            <div class="stock-card">
+    <img src="./microsoft-logo.webp" alt="Microsoft">
+    <h3>Microsoft</h3>
+    <p>NASDAQ: MSFT</p>
+</div>
+
+        </div>
+    </section>
 
 </body>
 </html>
