@@ -8,64 +8,29 @@
 
     <title>Apple Stock | Stockly</title>
 
-    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 
     <style>
-        * {
-            box-sizing: border-box;
-        }
-
         body {
-            background: radial-gradient(circle at top, #17375e 0%, #0b1b30 100%);
-            min-height: 100vh;
+            background-color: #102744;
             margin: 0;
-            padding: 25px 20px;
-            font-family: 'Inter', Arial, sans-serif;
+            padding: 20px;
+            font-family: Arial, sans-serif;
             color: white;
         }
 
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-        }
-
-        /* RETRO TERMINAL HEADER */
         header {
-            background: linear-gradient(180deg, #050a07 0%, #000000 100%);
-            border: 2px solid #16a34a;
-            box-shadow: 0 0 20px rgba(22, 163, 74, 0.25), inset 0 0 15px rgba(22, 163, 74, 0.15);
-            padding: 22px 25px;
-            border-radius: 12px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 15px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        /* Subtle CRT scanline overlay on header */
-        header::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: repeating-linear-gradient(
-                0deg,
-                rgba(0, 0, 0, 0.2),
-                rgba(0, 0, 0, 0.2) 1px,
-                transparent 1px,
-                transparent 3px
-            );
-            pointer-events: none;
+            background: black;
+            border: 2px solid #006400;
+            padding: 20px;
+            border-radius: 8px;
         }
 
         header h1 {
-            color: #22c55e;
+            color: #16a34a;
             font-family: 'Press Start 2P', cursive;
-            font-size: 26px;
-            margin: 0 0 10px 0;
-            text-shadow: 0 0 10px rgba(34, 197, 94, 0.6);
+            font-size: 25px;
+            margin: 0 0 12px;
         }
 
         header p {
@@ -73,361 +38,189 @@
             font-family: 'Press Start 2P', cursive;
             font-size: 11px;
             margin: 0;
-            letter-spacing: 1px;
         }
 
-        /* LIVE MARKET BADGE */
-        .live-badge {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            background: rgba(22, 163, 74, 0.15);
-            border: 1px solid #22c55e;
-            padding: 8px 14px;
-            border-radius: 20px;
-            font-family: 'Press Start 2P', cursive;
-            font-size: 10px;
-            color: #22c55e;
-        }
-
-        .live-dot {
-            width: 8px;
-            height: 8px;
-            background-color: #22c55e;
-            border-radius: 50%;
-            box-shadow: 0 0 8px #22c55e;
-            animation: pulse 1.5s infinite;
-        }
-
-        @keyframes pulse {
-            0% { transform: scale(0.95); opacity: 0.7; }
-            50% { transform: scale(1.2); opacity: 1; }
-            100% { transform: scale(0.95); opacity: 0.7; }
-        }
-
-        /* BACK BUTTON */
         .back-button {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
+            display: inline-block;
             margin: 25px 0;
             padding: 12px 18px;
-            background: #15314f;
-            border: 1px solid #2c527a;
-            color: #e2e8f0;
+            background: #193858;
+            color: white;
             text-decoration: none;
-            font-weight: 600;
-            font-size: 14px;
-            border-radius: 10px;
-            transition: all 0.2s ease;
+            border-radius: 8px;
         }
 
         .back-button:hover {
             background: #16a34a;
-            border-color: #22c55e;
-            color: #ffffff;
-            transform: translateX(-4px);
-            box-shadow: 0 4px 15px rgba(22, 163, 74, 0.35);
         }
 
-        /* MAIN APPLE CARD */
         .apple-card {
-            background: rgba(22, 48, 77, 0.85);
-            backdrop-filter: blur(10px);
-            border: 1px solid #335c85;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
-            border-radius: 16px;
-            padding: 32px;
-        }
-
-        .company-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 18px;
-        }
-
-        .company-brand {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-        }
-
-        .logo-wrapper {
-            width: 78px;
-            height: 78px;
-            background: linear-gradient(135deg, #1e4268, #0f253d);
-            border: 1px solid #3c6996;
-            border-radius: 16px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25);
+            background: #193858;
+            border: 1px solid #315477;
+            border-radius: 14px;
+            padding: 30px;
+            max-width: 800px;
         }
 
         .apple-logo {
-            width: 46px;
-            height: 46px;
+            width: 80px;
+            height: 80px;
             object-fit: contain;
         }
 
-        .company-brand h2 {
-            font-size: 26px;
-            margin: 0 0 8px 0;
-            letter-spacing: -0.5px;
-        }
-
-        .ticker-badge {
-            display: inline-block;
-            background: rgba(34, 197, 94, 0.15);
-            border: 1px solid rgba(34, 197, 94, 0.4);
-            color: #4ade80;
-            font-size: 13px;
-            font-weight: 700;
-            padding: 4px 10px;
-            border-radius: 6px;
-            letter-spacing: 0.5px;
+        .ticker {
+            color: #16a34a;
+            font-size: 14px;
+            font-weight: bold;
         }
 
         hr {
             border: none;
-            border-top: 1px solid #2b4f73;
-            margin: 28px 0;
+            border-top: 1px solid #315477;
+            margin: 25px 0;
         }
 
-        .section-title {
-            font-size: 16px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: #93c5fd;
-            margin: 0 0 14px 0;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .section-title::before {
-            content: "";
-            display: inline-block;
-            width: 4px;
-            height: 16px;
-            background: #22c55e;
-            border-radius: 2px;
-        }
-
-        /* WIDGET CONTAINERS */
         .widget-box {
-            border-radius: 12px;
+            border: 1px solid #315477;
+            border-radius: 10px;
             overflow: hidden;
-            border: 1px solid #2d557d;
-            background: #0d2138;
-            box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.3);
-            margin-bottom: 30px;
+            margin: 15px 0;
         }
 
         .description {
-            color: #cbd5e1;
-            line-height: 1.75;
-            font-size: 15px;
-            background: #112944;
-            padding: 18px 20px;
-            border-radius: 10px;
-            border-left: 3px solid #22c55e;
-            margin-bottom: 28px;
+            color: #c1d2e2;
+            line-height: 1.7;
         }
 
-        /* STAT CHIPS GRID */
-        .info-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 14px;
-        }
-
-        .stat-chip {
-            background: #10263f;
-            border: 1px solid #284b6e;
-            padding: 14px 16px;
-            border-radius: 10px;
-            transition: transform 0.2s, border-color 0.2s;
-        }
-
-        .stat-chip:hover {
-            transform: translateY(-2px);
-            border-color: #22c55e;
-        }
-
-        .stat-chip .label {
-            display: block;
-            color: #94a3b8;
-            font-size: 11px;
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
-            margin-bottom: 6px;
-        }
-
-        .stat-chip .value {
-            color: #f8fafc;
-            font-size: 15px;
-            font-weight: 700;
-        }
-
-        @media (max-width: 550px) {
-            .apple-card {
-                padding: 20px;
-            }
-            header h1 {
-                font-size: 20px;
-            }
+        .stock-label {
+            color: #9db5cc;
+            font-size: 13px;
         }
     </style>
 </head>
 
 <body>
 
-    <div class="container">
-        <!-- STOCKLY HEADER -->
-        <header>
-            <div>
-                <h1>Stockly</h1>
-                <p>money talks</p>
-            </div>
-            <div class="live-badge">
-                <span class="live-dot"></span>
-                MARKET FEED
-            </div>
-        </header>
+    <!-- STOCKLY HEADER -->
+    <header>
+        <h1>Stockly</h1>
+        <p>money talks</p>
+    </header>
 
-        <!-- BACK BUTTON -->
-        <a href="index.html" class="back-button">
-            ← Back to Stocks
-        </a>
+    <!-- BACK BUTTON -->
+    <a href="index.html" class="back-button">
+        ← Back to Stocks
+    </a>
 
-        <!-- APPLE INFORMATION -->
-        <main>
-            <div class="apple-card">
+    <!-- APPLE INFORMATION -->
+    <main>
 
-                <div class="company-header">
-                    <div class="company-brand">
-                        <div class="logo-wrapper">
-                            <img
-                                class="apple-logo"
-                                src="https://cdn.simpleicons.org/apple/FFFFFF"
-                                alt="Apple company logo"
-                            >
-                        </div>
-                        <div>
-                            <h2>Apple Inc.</h2>
-                            <span class="ticker-badge">NASDAQ: AAPL</span>
-                        </div>
-                    </div>
-                </div>
+        <div class="apple-card">
 
-                <hr>
+            <img
+                class="apple-logo"
+                src="https://cdn.simpleicons.org/apple/FFFFFF"
+                alt="Apple company logo"
+            >
 
-                <!-- 1. LIVE PRICE & INTERACTIVE CHART -->
-                <h3 class="section-title">Live Stock Price & Chart</h3>
-                <div class="widget-box">
-                    <div class="tradingview-widget-container">
-                        <div class="tradingview-widget-container__widget"></div>
-                        <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-symbol-overview.js" async>
-                        {
-                            "symbols": [
-                                [
-                                    "Apple",
-                                    "NASDAQ:AAPL|1D"
-                                ]
-                            ],
-                            "chartOnly": false,
-                            "width": "100%",
-                            "height": 400,
-                            "locale": "en",
-                            "colorTheme": "dark",
-                            "autosize": false,
-                            "showVolume": true,
-                            "showMA": false,
-                            "hideDateRanges": false,
-                            "hideMarketStatus": false,
-                            "hideSymbolLogo": true,
-                            "scalePosition": "right",
-                            "scaleMode": "Normal",
-                            "fontFamily": "Inter, Arial, sans-serif",
-                            "fontSize": "11",
-                            "noTimeScale": false,
-                            "valuesTracking": "1",
-                            "changeMode": "price-and-percent",
-                            "chartType": "area",
-                            "backgroundColor": "#0d2138",
-                            "lineColor": "#22c55e",
-                            "topColor": "rgba(34, 197, 94, 0.35)",
-                            "bottomColor": "rgba(34, 197, 94, 0.0)",
-                            "lineWidth": 2,
-                            "lineType": 0,
-                            "dateRanges": [
-                                "1d|1",
-                                "1m|30",
-                                "3m|60",
-                                "12m|1D",
-                                "60m|1W",
-                                "all|1M"
+            <h2>Apple Inc.</h2>
+
+            <p class="ticker">NASDAQ: AAPL</p>
+
+            <hr>
+
+            <!-- LIVE PRICE & CHART -->
+            <h3>Live Stock Price &amp; Chart</h3>
+            <div class="widget-box">
+                <div class="tradingview-widget-container">
+                    <div class="tradingview-widget-container__widget"></div>
+                    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-symbol-overview.js" async>
+                    {
+                        "symbols": [
+                            [
+                                "Apple",
+                                "NASDAQ:AAPL|1D"
                             ]
-                        }
-                        </script>
-                    </div>
+                        ],
+                        "chartOnly": false,
+                        "width": "100%",
+                        "height": 400,
+                        "locale": "en",
+                        "colorTheme": "dark",
+                        "autosize": false,
+                        "showVolume": true,
+                        "showMA": false,
+                        "hideDateRanges": false,
+                        "hideMarketStatus": false,
+                        "hideSymbolLogo": true,
+                        "scalePosition": "right",
+                        "scaleMode": "Normal",
+                        "fontFamily": "Arial, sans-serif",
+                        "fontSize": "11",
+                        "noTimeScale": false,
+                        "valuesTracking": "1",
+                        "changeMode": "price-and-percent",
+                        "chartType": "area",
+                        "backgroundColor": "#102744",
+                        "lineWidth": 2,
+                        "lineType": 0,
+                        "dateRanges": [
+                            "1d|1",
+                            "1m|30",
+                            "3m|60",
+                            "12m|1D",
+                            "60m|1W",
+                            "all|1M"
+                        ]
+                    }
+                    </script>
                 </div>
-
-                <!-- 2. COMPANY WORTH & FINANCIALS -->
-                <h3 class="section-title">Company Worth & Fundamentals</h3>
-                <div class="widget-box">
-                    <div class="tradingview-widget-container">
-                        <div class="tradingview-widget-container__widget"></div>
-                        <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-financials.js" async>
-                        {
-                            "isTransparent": true,
-                            "largeChartUrl": "",
-                            "displayMode": "regular",
-                            "width": "100%",
-                            "height": 480,
-                            "colorTheme": "dark",
-                            "symbol": "NASDAQ:AAPL",
-                            "locale": "en"
-                        }
-                        </script>
-                    </div>
-                </div>
-
-                <hr>
-
-                <h3 class="section-title">About Apple</h3>
-                <p class="description">
-                    Apple is a global technology company known for creating
-                    the iPhone, Mac, iPad, Apple Watch, and a massive ecosystem
-                    of digital services and custom silicon.
-                </p>
-
-                <h3 class="section-title">Stock Profile</h3>
-                <div class="info-grid">
-                    <div class="stat-chip">
-                        <span class="label">Company</span>
-                        <span class="value">Apple Inc.</span>
-                    </div>
-                    <div class="stat-chip">
-                        <span class="label">Ticker Symbol</span>
-                        <span class="value">AAPL</span>
-                    </div>
-                    <div class="stat-chip">
-                        <span class="label">Exchange</span>
-                        <span class="value">NASDAQ</span>
-                    </div>
-                    <div class="stat-chip">
-                        <span class="label">Sector</span>
-                        <span class="value">Technology</span>
-                    </div>
-                </div>
-
             </div>
-        </main>
-    </div>
+
+            <hr>
+
+            <!-- COMPANY WORTH & FINANCIALS -->
+            <h3>Company Worth &amp; Financials</h3>
+            <div class="widget-box">
+                <div class="tradingview-widget-container">
+                    <div class="tradingview-widget-container__widget"></div>
+                    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-financials.js" async>
+                    {
+                        "isTransparent": false,
+                        "largeChartUrl": "",
+                        "displayMode": "regular",
+                        "width": "100%",
+                        "height": 480,
+                        "colorTheme": "dark",
+                        "symbol": "NASDAQ:AAPL",
+                        "locale": "en"
+                    }
+                    </script>
+                </div>
+            </div>
+
+            <hr>
+
+            <h3>About Apple</h3>
+
+            <p class="description">
+                Apple is a technology company known for creating
+                the iPhone, Mac, iPad, Apple Watch, and other
+                products and services.
+            </p>
+
+            <hr>
+
+            <h3>Stock Information</h3>
+
+            <p class="stock-label">Company: Apple Inc.</p>
+            <p class="stock-label">Stock Symbol: AAPL</p>
+            <p class="stock-label">Exchange: NASDAQ</p>
+            <p class="stock-label">Industry: Technology</p>
+
+        </div>
+
+    </main>
 
 </body>
 </html>
