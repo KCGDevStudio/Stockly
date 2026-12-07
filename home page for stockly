@@ -13,7 +13,7 @@
             margin: 0;
             padding: 20px;
             font-family: Arial, sans-serif;
-       - }
+        }
 
         /* STOCKLY HEADER */
         .stockly-header {
@@ -54,11 +54,14 @@
         }
 
         .stock-card {
+            display: block;
             background: #193858;
             padding: 20px;
             border-radius: 12px;
             text-align: center;
             border: 1px solid #315477;
+            text-decoration: none;
+            color: white;
             transition: 0.2s;
         }
 
@@ -67,7 +70,8 @@
             border-color: #16a34a;
         }
 
-        .stock-card img {
+        .stock-card img,
+        .stock-card svg {
             width: 65px;
             height: 65px;
             object-fit: contain;
@@ -81,6 +85,14 @@
         .stock-card p {
             color: #AFC5DC;
             font-size: 13px;
+            margin: 6px 0 12px;
+        }
+
+        .click-text {
+            color: #16a34a;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
         }
 
         @media (max-width: 450px) {
@@ -107,32 +119,41 @@
         <div class="stock-grid">
 
             <!-- APPLE -->
-            <div class="stock-card">
+            <a href="apple.html" class="stock-card">
                 <img src="https://cdn.simpleicons.org/apple/FFFFFF" alt="Apple logo">
                 <h3>Apple</h3>
                 <p>NASDAQ: AAPL</p>
-            </div>
+                <div class="click-text">VIEW COMPANY →</div>
+            </a>
 
             <!-- SPACEX -->
-            <div class="stock-card">
+            <a href="spacex.html" class="stock-card">
                 <img src="https://cdn.simpleicons.org/spacex/FFFFFF" alt="SpaceX logo">
                 <h3>SpaceX</h3>
-                <p>Private Company</p>
-            </div>
+                <p>NASDAQ: SPCX</p>
+                <div class="click-text">VIEW COMPANY →</div>
+            </a>
 
             <!-- TESLA -->
-            <div class="stock-card">
+            <a href="tesla.html" class="stock-card">
                 <img src="https://cdn.simpleicons.org/tesla/E82127" alt="Tesla logo">
                 <h3>Tesla</h3>
                 <p>NASDAQ: TSLA</p>
-            </div>
+                <div class="click-text">VIEW COMPANY →</div>
+            </a>
 
             <!-- MICROSOFT -->
-            <div class="stock-card">
-    <img src="./microsoft-logo.webp" alt="Microsoft">
-    <h3>Microsoft</h3>
-    <p>NASDAQ: MSFT</p>
-</div>
+            <a href="microsoft.html" class="stock-card">
+                <svg viewBox="0 0 21 21" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="1" y="1" width="9" height="9" fill="#f25022"/>
+                    <rect x="11" y="1" width="9" height="9" fill="#7fba00"/>
+                    <rect x="1" y="11" width="9" height="9" fill="#00a4ef"/>
+                    <rect x="11" y="11" width="9" height="9" fill="#ffb900"/>
+                </svg>
+                <h3>Microsoft</h3>
+                <p>NASDAQ: MSFT</p>
+                <div class="click-text">VIEW COMPANY →</div>
+            </a>
 
         </div>
     </section>
