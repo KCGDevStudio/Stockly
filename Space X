@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SpaceX Stock | Stockly</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #102744;
+            margin: 0;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            color: white;
+        }
+
+        header {
+            background: black;
+            border: 2px solid #006400;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        header h1 {
+            color: #16a34a;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 25px;
+            margin: 0 0 12px;
+        }
+
+        header p {
+            color: #16a34a;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 11px;
+            margin: 0;
+        }
+
+        .back-button {
+            display: inline-block;
+            margin: 25px 0;
+            padding: 12px 18px;
+            background: #193858;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        .back-button:hover {
+            background: #16a34a;
+        }
+
+        .spacex-card {
+            background: #193858;
+            border: 1px solid #315477;
+            border-radius: 14px;
+            padding: 30px;
+            max-width: 800px;
+        }
+
+        .spacex-logo {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+        }
+
+        .ticker {
+            color: #16a34a;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #315477;
+            margin: 25px 0;
+        }
+
+        .widget-box {
+            border: 1px solid #315477;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 15px 0;
+        }
+
+        .description {
+            color: #c1d2e2;
+            line-height: 1.7;
+        }
+
+        .stock-label {
+            color: #9db5cc;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- STOCKLY HEADER -->
+    <header>
+        <h1>Stockly</h1>
+        <p>money talks</p>
+    </header>
+
+    <!-- BACK BUTTON -->
+    <a href="index.html" class="back-button">
+        ← Back to Stocks
+    </a>
+
+    <!-- SPACEX INFORMATION -->
+    <main>
+
+        <div class="spacex-card">
+
+            <img
+                class="spacex-logo"
+                src="https://cdn.simpleicons.org/spacex/FFFFFF"
+                alt="SpaceX company logo"
+            >
+
+            <h2>SpaceX</h2>
+
+            <p class="ticker">NASDAQ: SPCX</p>
+
+            <hr>
+
+            <!-- LIVE PRICE & CHART -->
+            <h3>Live Stock Price &amp; Chart</h3>
+            <div class="widget-box">
+                <div class="tradingview-widget-container">
+                    <div class="tradingview-widget-container__widget"></div>
+                    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-symbol-overview.js" async>
+                    {
+                        "symbols": [
+                            [
+                                "SpaceX",
+                                "NASDAQ:SPCX|1D"
+                            ]
+                        ],
+                        "chartOnly": false,
+                        "width": "100%",
+                        "height": 400,
+                        "locale": "en",
+                        "colorTheme": "dark",
+                        "autosize": false,
+                        "showVolume": true,
+                        "showMA": false,
+                        "hideDateRanges": false,
+                        "hideMarketStatus": false,
+                        "hideSymbolLogo": true,
+                        "scalePosition": "right",
+                        "scaleMode": "Normal",
+                        "fontFamily": "Arial, sans-serif",
+                        "fontSize": "11",
+                        "noTimeScale": false,
+                        "valuesTracking": "1",
+                        "changeMode": "price-and-percent",
+                        "chartType": "area",
+                        "backgroundColor": "#102744",
+                        "lineWidth": 2,
+                        "lineType": 0,
+                        "dateRanges": [
+                            "1d|1",
+                            "1m|30",
+                            "3m|60",
+                            "12m|1D",
+                            "60m|1W",
+                            "all|1M"
+                        ]
+                    }
+                    </script>
+                </div>
+            </div>
+
+            <hr>
+
+            <!-- COMPANY WORTH & FINANCIALS -->
+            <h3>Company Worth &amp; Financials</h3>
+            <div class="widget-box">
+                <div class="tradingview-widget-container">
+                    <div class="tradingview-widget-container__widget"></div>
+                    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-financials.js" async>
+                    {
+                        "isTransparent": false,
+                        "largeChartUrl": "",
+                        "displayMode": "regular",
+                        "width": "100%",
+                        "height": 480,
+                        "colorTheme": "dark",
+                        "symbol": "NASDAQ:SPCX",
+                        "locale": "en"
+                    }
+                    </script>
+                </div>
+            </div>
+
+            <hr>
+
+            <h3>About SpaceX</h3>
+
+            <p class="description">
+                SpaceX designs, manufactures, and launches advanced
+                rockets and spacecraft, including Falcon 9, Falcon Heavy,
+                Starship, and the Starlink satellite network.
+            </p>
+
+            <hr>
+
+            <h3>Stock Information</h3>
+
+            <p class="stock-label">Company: SpaceX</p>
+            <p class="stock-label">Stock Symbol: SPCX</p>
+            <p class="stock-label">Exchange: NASDAQ</p>
+            <p class="stock-label">Industry: Aerospace and Satellite Communications</p>
+
+        </div>
+
+    </main>
+
+</body>
+</html>
